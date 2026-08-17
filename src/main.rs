@@ -31,9 +31,16 @@ async fn main() -> anyhow::Result<()> {
     let uri = NostrWalletConnectUri::parse(&nwc_uri)
         .expect("failed to parse NWC_URI");
 
+    let timeout_secs: u64 = std::env::var("NWC_TIMEOUT")
+        .ok()
+        .and_then(|t| t.parse().ok())
+        .unwrap_or(30);
+
     let nwc = NostrWalletConnect::builder(uri)
-        .timeout(Duration::from_secs(30))
+        .timeout(Duration::from_secs(timeout_secs))
         .build();
+
+    tracing::info!("NWC timeout: {timeout_secs}s");
 
     let (events_tx, _) = broadcast::channel::<EventNotification>(64);
 
