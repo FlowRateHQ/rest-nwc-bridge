@@ -5,8 +5,8 @@ edition = "2021"
 description = "HTTP-to-NWC gateway — a REST API that translates HTTP requests to Nostr Wallet Connect (NIP-47) calls"
 
 [dependencies]
-nwc = { path = "../nostr-rs-nwc/crates/nwc" }
-nostr = { path = "../nostr-rs-nwc/crates/nostr", features = ["std", "nip47"] }
+nwc = { git = "https://github.com/FlowRateHQ/nostr-rs-nwc.git", tag = "v0.1.0-flowrate.1" }
+nostr = { git = "https://github.com/FlowRateHQ/nostr-rs-nwc.git", tag = "v0.1.0-flowrate.1", features = ["std", "nip47"] }
 axum = { version = "0.8", features = ["json"] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }

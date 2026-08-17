@@ -874,6 +874,7 @@ checksum = "f0efe882e02d206d8d279c20eb40e03baf7cb5136a1476dc084a324fbc3ec42d"
 [[package]]
 name = "nostr"
 version = "0.44.1"
+source = "git+https://github.com/FlowRateHQ/nostr-rs-nwc.git?tag=v0.1.0-flowrate.1#247df9c114931e239c8bd7c8179cca21827136d0"
 dependencies = [
  "aes",
  "base64",
@@ -898,6 +899,7 @@ dependencies = [
 [[package]]
 name = "nostr-database"
 version = "0.44.0"
+source = "git+https://github.com/FlowRateHQ/nostr-rs-nwc.git?tag=v0.1.0-flowrate.1#247df9c114931e239c8bd7c8179cca21827136d0"
 dependencies = [
  "btreecap",
  "lru",
@@ -908,6 +910,7 @@ dependencies = [
 [[package]]
 name = "nostr-gossip"
 version = "0.44.0"
+source = "git+https://github.com/FlowRateHQ/nostr-rs-nwc.git?tag=v0.1.0-flowrate.1#247df9c114931e239c8bd7c8179cca21827136d0"
 dependencies = [
  "nostr",
 ]
@@ -915,6 +918,7 @@ dependencies = [
 [[package]]
 name = "nostr-sdk"
 version = "0.44.1"
+source = "git+https://github.com/FlowRateHQ/nostr-rs-nwc.git?tag=v0.1.0-flowrate.1#247df9c114931e239c8bd7c8179cca21827136d0"
 dependencies = [
  "async-utility",
  "async-wsocket",
@@ -942,6 +946,7 @@ dependencies = [
 [[package]]
 name = "nwc"
 version = "0.44.0"
+source = "git+https://github.com/FlowRateHQ/nostr-rs-nwc.git?tag=v0.1.0-flowrate.1#247df9c114931e239c8bd7c8179cca21827136d0"
 dependencies = [
  "nostr",
  "nostr-sdk",
