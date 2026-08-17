@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        # Create dedicated system user if it doesn't exist
+        if ! getent passwd rest-nwc-bridge >/dev/null 2>&1; then
+            adduser --system --group --no-create-home \
+                --home /nonexistent \
+                --shell /usr/sbin/nologin \
+                rest-nwc-bridge
+        fi
+
+        # Secure the env file (contains NWC_URI secret)
+        chown root:rest-nwc-bridge /etc/rest-nwc-bridge/env
+        chmod 640 /etc/rest-nwc-bridge/env
+
+        # Reload systemd so it picks up the new unit
+        systemctl daemon-reload || true
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

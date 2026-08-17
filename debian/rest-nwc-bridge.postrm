@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    purge)
+        # Remove config directory
+        rm -rf /etc/rest-nwc-bridge
+
+        # Remove dedicated system user and group
+        if getent passwd rest-nwc-bridge >/dev/null 2>&1; then
+            deluser --system rest-nwc-bridge || true
+        fi
+        if getent group rest-nwc-bridge >/dev/null 2>&1; then
+            delgroup --system rest-nwc-bridge || true
+        fi
+        ;;
+
+    remove|upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+        ;;
+esac
+
+# Reload systemd after unit removal
+systemctl daemon-reload || true
+
+#DEBHELPER#
+
+exit 0

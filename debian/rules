@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	mkdir -p .cargo
+	cargo vendor vendor > .cargo/config.toml
+
+override_dh_auto_build:
+	cargo build --frozen --release
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -Dm755 target/release/rest-nwc-bridge debian/rest-nwc-bridge/usr/bin/rest-nwc-bridge
+	install -Dm640 debian/rest-nwc-bridge.env debian/rest-nwc-bridge/etc/rest-nwc-bridge/env
+
+override_dh_auto_clean:
+	rm -rf target vendor .cargo/config.toml

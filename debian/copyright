@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: rest-nwc-bridge
+Source: https://github.com/FlowRateHQ/rest-nwc-bridge
+
+Files: *
+Copyright: 2026 FlowRate
+License: MIT

@@ -1,0 +1,5 @@
+rest-nwc-bridge (0.1.0) unstable; urgency=medium
+
+  * Initial Debian packaging
+
+ -- Rene Malmgren <rene@flowrate.com>  Mon, 17 Aug 2026 14:00:00 +0000

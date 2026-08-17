@@ -1,0 +1,14 @@
+Source: rest-nwc-bridge
+Section: net
+Priority: optional
+Maintainer: Rene Malmgren <rene@flowrate.com>
+Build-Depends: debhelper-compat (= 13)
+
+Package: rest-nwc-bridge
+Architecture: amd64
+Depends: libc6 (>= 2.35), libgcc-s1, ${misc:Depends}
+Description: HTTP-to-NWC gateway
+ rest-nwc-bridge exposes a REST API that proxies requests to a
+ Bitcoin Lightning wallet via the Nostr Wallet Connect protocol.
+ .
+ Endpoints: /info, /balance, /pay, /invoice, /transactions, /events.
