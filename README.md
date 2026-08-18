@@ -2,7 +2,25 @@
 
 HTTP-to-NWC gateway — a REST API server that translates HTTP requests to [Nostr Wallet Connect (NIP-47)](https://github.com/nostr-protocol/nips/blob/master/47.md) calls. This allows any HTTP client to interact with a Lightning wallet without implementing the Nostr protocol, WebSocket connections, or NIP-44 encryption.
 
-## Setup
+## Install
+
+### From APT (Ubuntu 26.04 / Debian 13)
+
+```sh
+curl -fsSL https://apt.flowrate.dev/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/flowrate.gpg
+
+# Ubuntu 26.04 (Resolute)
+echo "deb [signed-by=/usr/share/keyrings/flowrate.gpg] https://apt.flowrate.dev resolute main" \
+  | sudo tee /etc/apt/sources.list.d/flowrate.list
+
+# Debian 13 (Trixie)
+echo "deb [signed-by=/usr/share/keyrings/flowrate.gpg] https://apt.flowrate.dev trixie main" \
+  | sudo tee /etc/apt/sources.list.d/flowrate.list
+
+sudo apt update && sudo apt install rest-nwc-bridge
+```
+
+### From source
 
 Requires Rust and the [nostr-rs-nwc](https://github.com/rust-nostr/nostr) crates checked out at `../nostr-rs-nwc`.
 
