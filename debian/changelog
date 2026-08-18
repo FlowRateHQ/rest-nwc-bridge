@@ -1,4 +1,4 @@
-rest-nwc-bridge (0.1.0) unstable; urgency=medium
+rest-nwc-bridge (0.1.0+deb13) trixie; urgency=medium
 
   * Initial Debian packaging
 
